@@ -1,0 +1,473 @@
+/* =========================================================================
+   Extra styles: the featured work grid on the home page, and the page
+   reel on a case study. Loaded after styles.css.
+   ========================================================================= */
+
+/* every section lands below the fixed bar when jumped to from the nav */
+#home, #work, #systems, #about, #arts, #reviews, #contact { scroll-margin-top: 92px; }
+
+/* the About heading needs room before the story starts */
+.about-body .section-title { margin-bottom: clamp(18px, 2vw, 30px); }
+
+/* ---------- Featured work grid ---------- */
+.feat {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(16px, 2.2vw, 30px);
+  margin-top: clamp(28px, 4vw, 54px);
+}
+.feat-card {
+  grid-column: span 3;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s var(--ease);
+}
+
+.feat-card:hover,
+.feat-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px rgba(33, 23, 29, .16);
+  border-color: var(--accent);
+}
+
+.feat-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--paper-2);
+  aspect-ratio: 16 / 9;
+}
+.feat-reel {
+  display: block;
+  width: 100%;
+  will-change: transform;
+}
+.feat-reel img { display: block; width: 100%; height: auto; }
+
+/* the card you are looking at */
+.feat-card.is-playing { border-color: var(--accent); box-shadow: 0 24px 48px rgba(33, 23, 29, .18); }
+.feat-flag {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  z-index: 3;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(33, 23, 29, .74);
+  color: #F4EEEA;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+  pointer-events: none;
+}
+.feat-card.is-playing .feat-flag { opacity: 1; transform: translateY(0); }
+.feat-flag i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #7ED6A5;
+  animation: wink 1.6s ease-in-out infinite;
+}
+@keyframes wink { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+
+.feat-info {
+  display: block;
+  padding: clamp(16px, 1.7vw, 26px) clamp(16px, 1.8vw, 28px) clamp(18px, 2vw, 28px);
+  background: var(--paper);
+}
+.feat-team {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.feat-title {
+  display: block;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.feat-sub {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.feat-go {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.feat-go span { display: inline-block; transition: transform .4s var(--ease); }
+.feat-card:hover .feat-go span { transform: translateX(5px); }
+
+@media (max-width: 860px) {
+  .feat { grid-template-columns: 1fr; }
+  .feat-card { grid-column: span 1; }
+}
+
+/* ---------- Case study: the pages, one under the other, full width ---------- */
+.cs-reel {
+  padding: clamp(18px, 3vw, 40px) 0 clamp(48px, 7vw, 96px);
+}
+.cs-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 2.5vw, 40px);
+}
+.cs-page {
+  margin: 0;
+  width: 100%;
+  border-radius: clamp(8px, 1vw, 16px);
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: 0 18px 44px rgba(33, 23, 29, .14);
+  cursor: zoom-in;
+}
+.cs-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 700px) {
+  .cs-pages { padding: 0 10px; gap: 12px; }
+}
+
+/* =========================================================================
+   Hero deck — the work turning over beside the introduction
+   ========================================================================= */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+.hero-copy { max-width: 52ch; }
+
+.hero-deck { position: relative; min-width: 0; }
+.show-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+}
+/* A slide is the size of the frame; the script scales and slides it from there,
+   so there is no card and no edge to it \u2014 only the work. */
+.show-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 12px 34px rgba(33, 23, 29, .13);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+/* The orbit: every project's cover, facing you, placed in depth by the script. */
+.show-orbit, .show-reel { position: absolute; inset: 0; }
+.orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  aspect-ratio: 16 / 9;
+  margin-left: -11%;
+  margin-top: -6.1875%;          /* half the height; % margins go off the width */
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(33, 23, 29, .2);
+  transform-origin: 50% 50%;
+  /* deliberately no will-change: ten standing layers cost more than they save,
+     and the orbit is hidden outright while a project is open */
+}
+.orb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.show-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.deck-meta { margin-top: clamp(16px, 2vw, 26px); min-height: 92px; }
+.deck-meta p { margin: 0; }
+.deck-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+.deck-team {
+  margin-top: 8px !important;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.deck-title {
+  margin-top: 4px !important;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(22px, 2.1vw, 31px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.deck-dots { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.deck-dots button {
+  width: 14px; height: 4px; padding: 0;
+  border: 0; border-radius: 2px;
+  background: var(--line);
+  cursor: pointer;
+  transition: width .4s var(--ease), background .4s var(--ease);
+}
+.deck-dots button:hover { background: var(--muted); }
+.deck-dots button.on { width: 30px; background: var(--accent); }
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: clamp(32px, 7vw, 54px); }
+  .hero-copy { max-width: 62ch; }
+  .deck-meta { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-slide { transition: none !important; }
+}
+
+/* =========================================================================
+   Systems — the two things that run in the browser
+   ========================================================================= */
+.sys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+  margin-top: clamp(28px, 4vw, 54px);
+}
+.sys-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 2.6vw, 40px);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s var(--ease);
+}
+.sys-card:hover, .sys-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px rgba(33, 23, 29, .16);
+  border-color: var(--accent);
+}
+.sys-k {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sys-t {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.sys-d { font-size: 15px; line-height: 1.75; color: var(--muted); }
+.sys-go {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sys-card:hover .sys-go { color: var(--accent); }
+
+/* =========================================================================
+   Systems — each tool's own page scrolling past on a loop
+   ========================================================================= */
+.sys-shot {
+  position: relative;
+  display: block;
+  height: clamp(190px, 22vw, 280px);
+  margin-bottom: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.sys-reel { display: block; width: 100%; will-change: transform; }
+.sys-reel img { display: block; width: 100%; height: auto; }
+.sys-shot::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0; height: 54px;
+  background: linear-gradient(to top, var(--paper-2), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================================================================
+   About — the bento
+   ========================================================================= */
+.bento {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(26px, 3.4vw, 46px);
+}
+.b-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 20px);
+  flex: 1 1 0;
+  min-width: 0;
+}
+.b-me { flex: 0 1 clamp(260px, 25%, 360px); min-width: 0; }
+.b-me, .b-card {
+  position: relative;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .10);
+  overflow: hidden;
+}
+.b-me { display: flex; flex-direction: column; padding: 14px; }
+.b-card { padding: clamp(18px, 1.7vw, 28px); }
+
+.b-shot {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .05);
+}
+.b-me .b-shot { flex: 1 1 auto; min-height: 220px; }
+.b-me .b-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.b-me-copy { padding: 20px 10px 8px; }
+.b-hi {
+  margin: 0 0 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(244, 238, 234, .5);
+}
+.b-name {
+  margin: 0 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.05;
+  color: #F7F1ED;
+}
+.b-role { margin: 0 0 6px; font-size: 14px; line-height: 1.5; color: rgba(244, 238, 234, .78); }
+.b-role span { color: #C98BA4; }
+.b-uni {
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(244, 238, 234, .45);
+}
+
+.b-t {
+  margin: 0 0 4px;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.15;
+  color: #F7F1ED;
+}
+.b-serif { font-style: italic; }
+.b-k {
+  margin: 0 0 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: #C98BA4;
+}
+.b-sub { margin: 0 0 8px; font-size: 13px; color: rgba(244, 238, 234, .55); }
+.b-d { margin: 0; font-size: 14px; line-height: 1.65; color: rgba(244, 238, 234, .76); }
+.b-d strong { color: #F7F1ED; font-weight: 600; }
+.b-lead { margin: 14px 0 8px; font-size: 13px; color: rgba(244, 238, 234, .55); }
+.b-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.b-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 7px;
+  font-size: 13.5px; line-height: 1.6;
+  color: rgba(244, 238, 234, .76);
+}
+.b-list li::before {
+  content: '';
+  position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #C98BA4;
+}
+.b-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.b-chips span {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 12px;
+  color: rgba(244, 238, 234, .8);
+}
+.b-iku-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.b-iku-shots .b-shot { aspect-ratio: 1 / 1; }
+.b-iku-shots img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 1020px) {
+  .bento { flex-wrap: wrap; }
+  .b-me { flex: 1 1 280px; }
+  .b-col { flex: 1 1 320px; }
+  .b-me .b-shot { aspect-ratio: 4 / 5; flex: 0 0 auto; }
+}
+@media (max-width: 680px) {
+  /* stacked: the basis would otherwise cap each card's height and clip it */
+  .bento { flex-direction: column; }
+  .b-me, .b-col { flex: 0 0 auto; }
+}
+
+/* =========================================================================
+   The credit that sits over every picture
+   ========================================================================= */
+.wm {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170'%3E%3Ctext x='18' y='104' transform='rotate(-28 18 104)' font-family='monospace' font-size='13' fill='%2321171D' fill-opacity='0.085'%3E%C2%A9 Tahira Jahan%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+.dark .wm, .show-slide .wm, .orb .wm, .b-shot .wm {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170'%3E%3Ctext x='18' y='104' transform='rotate(-28 18 104)' font-family='monospace' font-size='13' fill='%23FFFFFF' fill-opacity='0.085'%3E%C2%A9 Tahira Jahan%3C/text%3E%3C/svg%3E");
+}
+.feat-media img, .show-slide img, .orb img, .cs-page img, .art img, .g-item img,
+.sys-shot img, .b-shot img, .review-slide img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the claim, said plainly, on every page */
+.rights {
+  margin: 18px 0 0;
+  max-width: 78ch;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(244, 238, 234, .42);
+}
+.lightbox .lb-wm { position: fixed; inset: 0; z-index: 30; }
